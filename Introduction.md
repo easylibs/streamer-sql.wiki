@@ -77,3 +77,13 @@ query.setNextValue("db1")
 query.stream()
      .forEach(System.out::println);
 ```
+Alternatively the query is a extended stream `SqlQueryStream<T> extends Stream<T>`, which provides the additional methods such as `select()`, `where()`, `limit()`, etc, but underneath is still a java stream so we can map the results anyway we choose in the `Stream<Type>` stream. 
+```java
+1| SqlStreamer.of(connection)
+2|	.query(db1)
+3|	.select("col1", "col2")
+4|	.where("col1 > 3")
+5|	.peekSql(System.out::println)
+6|	.map(tuple -> tuple.get(0) + " - " + tuple.get(1))
+7|	.forEach(System.out::println);
+```
