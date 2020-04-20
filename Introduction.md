@@ -32,3 +32,28 @@ To create a database, which is an infrequent but none the less a necessary opera
 |-------------------------------------|------------------------------------------------|
 |`CREATE DATABASE db1`                | `Streamer.createDatabase("db1")`               |
 |`CREATE DATABASE IF NOT EXISTS db1`  | `Streamer.createDatabase("db1").ifNotExists()` |
+
+**SQL**
+```sql
+CREATE DATABASE IF NOT EXISTS `db1`
+```
+**Java JDBC `Statement` Equivalent**
+```java
+Streamer streamer = Streamer.of(connection);
+
+int result = streamer.createDatabase("db1")
+  .ifNotExists()
+  .execute();
+```
+**Java JDBC `PreparedStatement` Equivalent**
+```java
+Streamer streamer = Streamer.of(connection);
+
+PreparedSqlUpdate createDb = streamer.createDatabase("?")
+  .ifNotExists()
+  .prepare();
+
+createDb.setNextValue("db1");
+int result = createDb.execute();
+```
+
