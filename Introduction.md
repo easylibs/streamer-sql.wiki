@@ -1,1 +1,29 @@
-Welcome to the streamer-sql wiki!
+`Streamer SQL` is a java SQL wrapper around `JDBC` implementation. It aids in creating SQL queries with no fuss. All the results are available as java `Streams`. All the major SQL operations are supported.
+
+## SQL equivalents in `Streamer` API
+It is pretty easy and self explanatory how to use a `Streamer` object to perform most of the normal `SQL` operations. The only difference is you do not have to write to JDBC specification and deal easily with data through Java `Streams`. `SQL` writing is still involved, but to a much lesser extent and its easier from Java.
+
+|**SQL**           |**Streamer Equivalent**|
+|------------------|-----------------------|
+|`CREATE DATABASE` | `createDatabase()`    |
+|`CREATE TABLE`    | `createTable()`       |
+|`INSERT`          | `insert()`            |
+|`DELETE`          | `delete()`            |
+|`UPDATE`          | `update()`            |
+|`SELECT`          | `query()`             |
+
+### SQL Streamer Equivalent Examples
+Lets start out with some basic examples of above operations.
+
+To use a streamer, here is a basic outline of what is needed to get started
+1. Need an active `java.sql.Connection` object that is already connected to the database
+1. Next we create a `Streamer` object with a static call to `Streamer.of(Connection connection)`
+1. Optionally we can work in transaction more or auto-commit mode
+  * Start a transaction with a call to `Streamer.beginTransaction()`
+  * End a transaction with a call to `Streamer.endTransaction()`
+1. Now we can make our `SQL` call using one of the `Streamer` methods
+  * Here again we can build an immedate `SQL` operation or a prepared one and reuse efficiently over and over
+1. Last thing to do is to `close()` the `Streamer` object which will release all resources.
+
+#### `CREATE DATABASE`
+To create a database 
