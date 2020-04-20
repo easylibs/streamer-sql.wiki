@@ -34,41 +34,46 @@ DataSource ds = ...; // From JDBC or equivalent source
 Streamer streamer = Streamer.of(ds.getConnection());
 ```
 
-#### `CREATE DATABASE`
-To create a database, which is an infrequent but none the less a necessary operation for any program, we can use the following `Streamer` methods.
+#### `SELECT` Data
+The most common operation for any database is querying for data. We always have to look something up. So lets that here first.
 
 |**SQL**                              | **Streamer Equivalent**                        |
 |-------------------------------------|------------------------------------------------|
-|`CREATE DATABASE db1`                | `Streamer.createDatabase("db1")`               |
-|`CREATE DATABASE IF NOT EXISTS db1`  | `Streamer.createDatabase("db1").ifNotExists()` |
+|`SELECT * FROM db1`                  | `Streamer.query("db1")`                        |
+|`SELECT col1, col2 FROM db1`         | `Streamer.query("db1").select("col1", "col2")` |
 
 **SQL**
 ```sql
-CREATE DATABASE IF NOT EXISTS `db1`
+SELECT col1, col2 FROM db1`
 ```
 **Java JDBC `Statement` Equivalent**
 ```java
 Streamer streamer = Streamer.of(connection);
 
-int result = streamer.createDatabase("db1")
-  .ifNotExists()
-  .execute();
+streamer.query("db1")
+        .select("col1", "col2")
+        .forEach(System.out::println);
 ```
+***OUTPUT***
+```shell
+Tuple [COL1=1, COL2="a"]
+Tuple [COL1=2, COL2="b"]
+Tuple [COL1=3, COL2="c"]
+Tuple [COL1=4, COL2="d"]
+Tuple [COL1=5, COL2="e"]
+```
+
 **Java JDBC `PreparedStatement` Equivalent**
 ```java
-PreparedSqlUpdate createDb = streamer.createDatabase("?")
-  .ifNotExists()
-  .prepare();
+PreparedSqlQuery<Tuple> query = streamer.queryBuilder("?")
+        .select("?", "?")
+        .build()
+        .prepare();
 
-createDb.setNextValue("db1");
-int result = createDb.execute();
+query.setNextValue("db1")
+     .setNextValue("col1")
+     .setNextValue("col2");
+
+query.stream()
+     .forEach(System.out::println);
 ```
-#### `CREATE TABLE`
-Another common but infrequent `SQL` operation is to create tables (and views). `Streamer` also provides a methods for building and executing the equivalent `SQL Update`.
-
-|**SQL**                                | **Streamer Equivalent**                        |
-|---------------------------------------|------------------------------------------------|
-|`CREATE TABLE tb1`                     | `Streamer.createTable("tb1")`                  |
-|`CREATE TABLE IF NOT EXISTS tb1` (...) | `Streamer.createTable("tb1").ifNotExists()`    |
-
-
