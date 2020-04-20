@@ -26,4 +26,9 @@ To use a streamer, here is a basic outline of what is needed to get started
 1. Last thing to do is to `close()` the `Streamer` object which will release all resources.
 
 #### `CREATE DATABASE`
-To create a database 
+To create a database, which is an infrequent but none the less a necessary operation for any program, we can use the following `Streamer` methods.
+
+|**SQL**                              | **Streamer Equivalent**                        |
+|-------------------------------------|------------------------------------------------|
+|`CREATE DATABASE db1`                | `Streamer.createDatabase("db1")`               |
+|`CREATE DATABASE IF NOT EXISTS db1`  | `Streamer.createDatabase("db1").ifNotExists()` |
