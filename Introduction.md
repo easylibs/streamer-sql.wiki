@@ -64,7 +64,7 @@ createDb.setNextValue("db1");
 int result = createDb.execute();
 ```
 #### `CREATE TABLE`
-To create a database, which is an infrequent but none the less a necessary operation for any program, we can use the following `Streamer` methods.
+Another common but infrequent `SQL` operation is to create tables (and views). `Streamer` also provides a methods for building and executing the equivalent `SQL Update`.
 
 |**SQL**                                | **Streamer Equivalent**                        |
 |---------------------------------------|------------------------------------------------|
