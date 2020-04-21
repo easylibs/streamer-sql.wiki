@@ -77,13 +77,39 @@ query.setNextValue("db1")
 query.stream()
      .forEach(System.out::println);
 ```
-Alternatively the query is a extended stream `SqlQueryStream<T> extends Stream<T>`, which provides the additional methods such as `select()`, `where()`, `limit()`, etc, but underneath is still a java stream so we can map the results anyway we choose in the `Stream<Type>` stream. 
+#### More streams functions for `SELECT` Data
+Alternatively the query is a extended stream `SqlQueryStream<T> extends Stream<T>`, which provides the additional methods such as `select()`, `where()`, `limit()`, etc, but underneath is still a java stream so we can map the results anyway we choose in the `Stream<Type>` stream.
+
+**Java JDBC `Statement` Equivalent**
 ```java
 1| SqlStreamer.of(connection)
 2|	.query(db1)
 3|	.select("col1", "col2")
 4|	.where("col1 > 3")
 5|	.peekSql(System.out::println)
-6|	.map(tuple -> tuple.get(0) + " - " + tuple.get(1))
+6|	.map(tuple -> "Data: " + tuple.get(0) + " - " + tuple.get(1))
 7|	.forEach(System.out::println);
 ```
+***OUTPUT***
+```shell
+SELECT
+    col1, col2
+FROM
+    db1
+WHERE
+    col1 > 3
+Data: 4 - d
+Data: 5 - e
+```
+
+Example breakdown
+This time we told the streamer to supply us with the `SQL Query` which we printout using `.peekSql(System.out::println)` on line 5. This is so that we can see the `SQL
+|**Line**|**Explanation**|
+|:--------:|---------------|
+|1|`Streamer` factory uses an existing `java.sql.Connection`
+|2|Execute the query to fetch data from table `db1`
+|3|Return data for only the two selected columns `col1` and `col2`
+|4|The criteria `WHERE` condition to limit `col1 > 3` rows
+|5|Called with the `SQL` statement and we print it out with a new line at the end
+|6|This is a normal Java `Stream<Tuple>` map function to `Stream<String>` conversion
+|7|A terminator function `Stream.forEach` which we print each mapped row as `String` element
